@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;height:100%;overflow:hidden}iframe{border:0;width:100%;height:100%}</style>
+</head><body>
+<iframe id="app" allow="camera"></iframe>
+<script>
+const frame = document.getElementById('app');
+const send = (type, data) => parent.postMessage({isStreamlitMessage: true, type, ...data}, '*');
+let pageId = null, pending = null, queue = [];
+
+// Streamlit hanya menyimpan nilai terakhir, jadi permintaan dikirim satu per satu.
+function next() {
+  if (pending || !queue.length) return;
+  pending = queue.shift();
+  send('streamlit:setComponentValue', {value: pending.message, dataType: 'json'});
+}
+function request(message) {
+  message.id = Date.now() + '-' + Math.random();
+  return new Promise(resolve => { queue.push({message, resolve}); next(); });
+}
+const toBase64 = blob => new Promise((resolve, reject) => {
+  const r = new FileReader();
+  r.onload = () => resolve(r.result.split(',')[1]);
+  r.onerror = () => reject(r.error);
+  r.readAsDataURL(blob);
+});
+window.bridgeFetch = async (path, options = {}) => {
+  const message = {path: String(path), method: options.method || 'GET'};
+  if (options.body) {
+    message.fields = []; message.files = [];
+    for (const [field, value] of options.body.entries()) {
+      if (typeof value === 'string') message.fields.push([field, value]);
+      else message.files.push({field, name: value.name || 'frame.jpg', type: value.type, b64: await toBase64(value)});
+    }
+  }
+  return request(message);
+};
+window.bridgeNavigate = path => {
+  queue = []; pending = null;
+  send('streamlit:setComponentValue', {value: {id: Date.now() + '', navigate: true, path}, dataType: 'json'});
+};
+
+// Disisipkan ke halaman asli: fetch dan tautan internal lewat jembatan.
+const inject = `<script>
+const decode = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+window.fetch = async (url, options) => {
+  const r = await parent.bridgeFetch(url, options);
+  return new Response(decode(r.body), {status: r.status, headers: {'Content-Type': r.type}});
+};
+document.addEventListener('click', async e => {
+  const link = e.target.closest('a[href]');
+  if (!link) return;
+  const href = link.getAttribute('href');
+  if (href.startsWith('#')) { e.preventDefault(); document.querySelector(href)?.scrollIntoView(); }
+  else if (href.startsWith('/api/')) {
+    e.preventDefault();
+    const blob = await (await fetch(href)).blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'freshscan-multi-history.csv'; a.click();
+  } else if (href.startsWith('/')) { e.preventDefault(); parent.bridgeNavigate(href); }
+});
+<\/script>`;
+
+window.addEventListener('message', e => {
+  if (e.data.type !== 'streamlit:render') return;
+  const {page, response} = e.data.args;
+  if (page.id !== pageId) {
+    pageId = page.id;
+    frame.srcdoc = page.html.replace('<head>', () => '<head>' + inject);
+  }
+  if (pending && response && response.id === pending.message.id) {
+    pending.resolve(response); pending = null; next();
+  }
+});
+send('streamlit:componentReady', {apiVersion: 1});
+send('streamlit:setFrameHeight', {height: 800});
+</script>
+</body></html>

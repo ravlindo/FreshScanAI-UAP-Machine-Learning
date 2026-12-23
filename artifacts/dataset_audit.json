@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "validation_fraction_of_train": 0.2,
+  "audit": {
+    "test_found": 2698,
+    "train_found": 10901
+  },
+  "rejected": [],
+  "counts": {
+    "train": {
+      "freshapples": 1354,
+      "freshbanana": 1265,
+      "freshoranges": 1173,
+      "rottenapples": 1873,
+      "rottenbanana": 1779,
+      "rottenoranges": 1276
+    },
+    "validation": {
+      "freshapples": 339,
+      "freshbanana": 316,
+      "freshoranges": 293,
+      "rottenapples": 469,
+      "rottenbanana": 445,
+      "rottenoranges": 319
+    },
+    "test": {
+      "freshapples": 395,
+      "freshbanana": 381,
+      "freshoranges": 388,
+      "rottenapples": 601,
+      "rottenbanana": 530,
+      "rottenoranges": 403
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "classes": [
+    "freshapples",
+    "freshbanana",
+    "freshoranges",
+    "rottenapples",
+    "rottenbanana",
+    "rottenoranges"
+  ],
+  "image_size": 224,
+  "seed": 42,
+  "augment": false,
+  "pretrained": true,
+  "gradcam_layers": {
+    "cnn": "last_conv",
+    "efficientnet": "top_activation"
+  }
+}

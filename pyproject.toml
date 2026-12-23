@@ -1,0 +1,26 @@
+
+[project]
+name = "freshscan-ai"
+version = "0.1.0"
+description = "Fruit freshness classification with CNN, EfficientNetB0 and Grad-CAM"
+requires-python = ">=3.11,<3.12"
+
+dependencies = [
+    "tensorflow==2.18.1",
+    "keras==3.15.1",
+    "numpy>=1.26,<2.1",
+    "scikit-learn>=1.5,<2",
+    "matplotlib>=3.8,<4",
+    "Pillow>=10.4,<13",
+    "Flask>=3.0,<4",
+    "waitress>=3.0,<4",
+    "ultralytics<9,>=8.3",
+    "streamlit>=1.69.0",
+    "pyarrow<22"
+]
+
+[tool.pdm]
+distribution = false
+
+[tool.pdm.resolution.overrides]
+tensorflow-io-gcs-filesystem = "==0.31.0"

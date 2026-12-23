@@ -1,0 +1,5 @@
+FreshScan AI — Pembaruan garis pembatas
+
+Untuk proyek V3.1 yang sudah berjalan. Hentikan Flask (Ctrl+C), backup dan ganti tiga file: templates/multi.html, static/multi.css, static/multi.js. Jalankan pdm run python app.py, buka http://127.0.0.1:5000/multi dan tekan Ctrl+F5.
+
+Garis vertikal di tengah membagi tampilan menjadi kiri dan kanan, tanpa slot tambahan. Centang atau hapus centang Tampilkan garis pembatas tengah. Garis muncul pada kamera aktif, preview foto, hasil, serta ekspor gambar jika aktif. Garis tidak masuk gambar yang dikirim ke model; YOLO tetap bekerja pada seluruh gambar, dan bounding box, klasifikasi, Grad-CAM dan statistik tetap mengikuti hasil deteksi asli. Tidak perlu instalasi ulang atau training. Garis tidak mencegah objek bertumpuk maupun salah deteksi YOLO.

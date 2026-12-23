@@ -1,0 +1,26 @@
+FRESHSCAN AI — UPDATE KAMERA DAN RIWAYAT
+
+1. Hentikan Flask di terminal VS Code dengan Ctrl+C.
+2. Ekstrak ZIP update ke folder sementara.
+3. Salin templates/index.html, static/app.js, static/style.css
+   ke folder yang sama di proyek FreshScanAI. Pilih Replace.
+   Jangan ganti app.py, pyproject.toml, pdm.lock, .venv, artifacts,
+   freshscan, templates/base.html, atau templates/evaluation.html.
+4. Jalankan: pdm run python app.py
+5. Buka http://127.0.0.1:5000 lalu Ctrl+F5.
+6. Pilih Kamera langsung > Aktifkan kamera > izinkan akses.
+   Ambil foto lalu Analisis, atau Mulai auto-scan.
+7. Hentikan auto-scan dan matikan kamera setelah penggunaan.
+8. Gunakan Unduh CSV pada riwayat untuk menyimpan hasil sesi.
+
+Auto-scan mengirim satu frame ke endpoint /api/predict yang sudah ada,
+menunggu kedua prediksi beserta Grad-CAM, lalu jeda 2 detik.
+Kecepatan tergantung server/CPU. Bukan deteksi video tiap frame.
+Kamera membutuhkan localhost atau HTTPS serta izin browser.
+Riwayat maksimal 100 hasil, tersimpan selama halaman terbuka.
+Tidak ada gambar yang disimpan di riwayat. CSV tidak berisi gambar.
+
+Pengujian: sintaks JS dan template Jinja diperiksa, alur upload,
+kamera simulasi, snapshot, auto-scan, penghentian, riwayat dan CSV
+lulus pengujian browser dengan respons API simulasi. Webcam fisik,
+TensorFlow dan model asli belum diuji dalam lingkungan pembuatan patch.

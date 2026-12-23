@@ -1,0 +1,110 @@
+{
+  "accuracy": 0.997405485544848,
+  "precision_macro": 0.9972090440060916,
+  "recall_macro": 0.9977862922149326,
+  "f1_macro": 0.9974879635170724,
+  "test_count": 2698,
+  "training_seconds": 1232.12,
+  "parameters": 4057257,
+  "confusion_matrix": [
+    [
+      395,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      381,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      388,
+      0,
+      0,
+      0
+    ],
+    [
+      5,
+      0,
+      0,
+      596,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      530,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      0,
+      401
+    ]
+  ],
+  "report": {
+    "freshapples": {
+      "precision": 0.9875,
+      "recall": 1.0,
+      "f1-score": 0.9937106918238994,
+      "support": 395.0
+    },
+    "freshbanana": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 381.0
+    },
+    "freshoranges": {
+      "precision": 0.9974293059125964,
+      "recall": 1.0,
+      "f1-score": 0.9987129987129987,
+      "support": 388.0
+    },
+    "rottenapples": {
+      "precision": 0.998324958123953,
+      "recall": 0.9916805324459235,
+      "f1-score": 0.994991652754591,
+      "support": 601.0
+    },
+    "rottenbanana": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 530.0
+    },
+    "rottenoranges": {
+      "precision": 1.0,
+      "recall": 0.9950372208436724,
+      "f1-score": 0.9975124378109452,
+      "support": 403.0
+    },
+    "accuracy": 0.997405485544848,
+    "macro avg": {
+      "precision": 0.9972090440060916,
+      "recall": 0.9977862922149326,
+      "f1-score": 0.9974879635170724,
+      "support": 2698.0
+    },
+    "weighted avg": {
+      "precision": 0.9974271202841302,
+      "recall": 0.997405485544848,
+      "f1-score": 0.9974069171661987,
+      "support": 2698.0
+    }
+  }
+}
