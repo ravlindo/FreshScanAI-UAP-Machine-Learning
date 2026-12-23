@@ -1,10 +1,9 @@
-# 🍊 FreshScan AI
+﻿# 🍊 FreshScan AI
 
 **Klasifikasi kesegaran apel, pisang, dan jeruk dari foto atau kamera, dengan Custom CNN, EfficientNetB0, dan Grad-CAM.**
 
 Proyek UAP Machine Learning · Kategori Agriculture (data citra)
 
-**Live demo:** _diisi setelah deploy berhasil_
 
 ## Tampilan prediksi
 
